@@ -13,15 +13,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake build-essential
           pip install --upgrade pip buildozer "cython<3.0" virtualenv setuptools
-          python -c "import buildozer.targets.android as a, pathlib; p=pathlib.Path(a.__file__); p.write_text(p.read_text().replace('38.0.0rc1', '34.0.0'))"
       - name: APK Derle
         run: |
+          yes | buildozer -v android debug || true
+          SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
+          yes | "$SDK_DIR/tools/bin/sdkmanager" --sdk_root="$SDK_DIR" "build-tools;34.0.0"
+          ln -sfn "$SDK_DIR/build-tools/34.0.0" "$SDK_DIR/build-tools/38.0.0rc1"
           yes | buildozer -v android debug
       - name: APK Yukle
         uses: actions/upload-artifact@v4
         with:
           name: RazexBet-APK
           path: bin/*.apk
+
 
 
 
