@@ -2,17 +2,22 @@ name: APK Olustur
 on: [push]
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - name: Buildozer ile APK Derle
-        uses: ArtemSBulgakov/buildozer-action@v1
-        id: buildozer
+      - uses: actions/setup-python@v5
         with:
-          command: buildozer android debug
-          buildozer_version: master
-      - name: APK Dosyasini Yukle
+          python-version: '3.10'
+      - name: Bagimliliklari Kur
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake build-essential
+          pip install --upgrade pip buildozer "cython<3.0" virtualenv setuptools
+      - name: APK Derle
+        run: |
+          yes | buildozer -v android debug
+      - name: APK Yukle
         uses: actions/upload-artifact@v4
         with:
-          name: package
-          path: ${{ steps.buildozer.outputs.filename }}
+          name: RazexBet-APK
+          path: bin/*.apk
