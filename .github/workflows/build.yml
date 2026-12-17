@@ -11,7 +11,7 @@ jobs:
       - name: Bagimliliklari Kur
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake build-essential libsqlite3-dev libgstreamer1.0-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good
+          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake build-essential libsqlite3-dev
           pip install --upgrade pip buildozer "cython<3.0" virtualenv setuptools
       - name: APK Derle
         run: |
@@ -28,6 +28,7 @@ jobs:
         with:
           name: RazexBet-APK
           path: bin/*.apk
+
 
 
 
