@@ -11,15 +11,18 @@ jobs:
       - name: Bagimliliklari Kur
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake build-essential
+          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake build-essential libsqlite3-dev libgstreamer1.0-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good
           pip install --upgrade pip buildozer "cython<3.0" virtualenv setuptools
       - name: APK Derle
         run: |
-          yes | buildozer -v android debug || true
+          yes | buildozer -v android debug > build.log 2>&1 || true
           SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
-          yes | "$SDK_DIR/tools/bin/sdkmanager" --sdk_root="$SDK_DIR" "build-tools;34.0.0"
+          yes | "$SDK_DIR/tools/bin/sdkmanager" --sdk_root="$SDK_DIR" "build-tools;34.0.0" > /dev/null 2>&1
           ln -sfn "$SDK_DIR/build-tools/34.0.0" "$SDK_DIR/build-tools/38.0.0rc1"
-          yes | buildozer -v android debug
+          if ! yes | buildozer -v android debug > build2.log 2>&1; then
+            tail -n 35 build2.log
+            exit 1
+          fi
       - name: APK Yukle
         uses: actions/upload-artifact@v4
         with:
